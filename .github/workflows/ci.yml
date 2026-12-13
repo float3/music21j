@@ -45,7 +45,8 @@ jobs:
       - run: npm run typecheck
 
   frontend_tests:
-    runs-on: ubuntu-latest
+    # Playwright 1.57 has no browsers for 26.04, which ubuntu-latest is now.
+    runs-on: ubuntu-24.04
     env:
       PLAYWRIGHT_BROWSERS_PATH: /home/runner/.cache/ms-playwright
     steps:
