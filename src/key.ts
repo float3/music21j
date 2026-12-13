@@ -262,7 +262,9 @@ export class KeySignature extends base.Music21Object {
  */
 export class Key extends KeySignature {
     static get className() { return 'music21.key.Key'; }
-    static get equalityAttributes(): string[] { return [...super.equalityAttributes, 'tonicPitchNameWithCase', 'mode']; }
+    static get equalityAttributes(): string[] {
+        return [...super.equalityAttributes, 'tonicPitchNameWithCase', 'mode'];
+    }
 
     tonic: pitch.Pitch;
     mode: string;

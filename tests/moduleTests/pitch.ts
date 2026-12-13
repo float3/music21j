@@ -777,4 +777,11 @@ export default function tests() {
     });
     */
 
+    test('music21.pitch.Pitch.eq reads no accidental as natural', assert => {
+        const p = (name: string) => new music21.pitch.Pitch(name);
+        assert.notOk(p('C4').eq(p('C#4')));
+        assert.notOk(p('B-4').eq(p('B4')));
+        assert.ok(p('C4').eq(p('Cn4')));
+        assert.ok(p('C#4').eq(p('C#4')));
+    });
 }

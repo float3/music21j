@@ -58,4 +58,15 @@ export default function tests() {
         const xml = new music21.musicxml.m21ToXml.GeneralObjectExporter(p).parse();
         assert.equal(xml.match(/<accidental>natural<\/accidental>/g).length, 2);
     });
+
+    test('music21.musicxml.m21ToXml writes one score the same twice', assert => {
+        const s = new music21.stream.Score();
+        s.insert(0, music21.tinyNotation.TinyNotation('4/4 c1'));
+        s.insert(0, music21.tinyNotation.TinyNotation('4/4 e1'));
+        const write = () => new music21.musicxml.m21ToXml.GeneralObjectExporter(s).parse();
+        const xml = write();
+        assert.equal(write(), xml);
+        const ids = [...xml.matchAll(/<part id="(\w+)"/g)].map(match => match[1]);
+        assert.deepEqual(ids, ['P1', 'P2']);
+    });
 }

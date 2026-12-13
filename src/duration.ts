@@ -83,7 +83,9 @@ export const vexflowDurationArray = [
  */
 export class Duration extends prebase.ProtoM21Object {
     static get className() { return 'music21.duration.Duration'; }
-    static get equalityAttributes(): string[] { return ['quarterLength', 'type', 'dots', 'tuplets', 'linked', 'isGrace']; }
+    static get equalityAttributes(): string[] {
+        return ['quarterLength', 'type', 'dots', 'tuplets', 'linked', 'isGrace'];
+    }
     isGrace: boolean = false;
     linked: boolean = true;
     protected _quarterLength: number = 0.0;

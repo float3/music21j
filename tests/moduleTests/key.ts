@@ -15,6 +15,24 @@ export default function tests() {
         assert.equal(conv('b'), 'b', 'b minor passed');
         assert.equal(conv('B'), 'B', 'B major passed');
         assert.equal(conv('Eb'), 'E-', 'E- major passed');
+        assert.equal(conv('Abb'), 'A--', 'double flat passed');
+    });
+
+    test('music21.key.Key reads b as a flat', assert => {
+        const keys: [string, number, string][] = [
+            ['Bb', -2, 'B- major'],
+            ['bb', -5, 'b- minor'],
+            ['b', 2, 'b minor'],
+            ['eb', -6, 'e- minor'],
+            ['E-', -3, 'E- major'],
+        ];
+        for (const [name, sharps, said] of keys) {
+            const k = new music21.key.Key(name);
+            assert.equal(k.sharps, sharps, name);
+            assert.equal(k.stringInfo(), said, name);
+        }
+        const v = new music21.roman.RomanNumeral('V', 'Bb');
+        assert.deepEqual(v.pitches.map(p => p.name), ['F', 'A', 'C']);
     });
 
     test('music21.key vexflow', assert => {

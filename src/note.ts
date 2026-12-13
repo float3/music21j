@@ -512,7 +512,9 @@ export class GeneralNote extends base.Music21Object {
  * Specifies that a GeneralNote is not a rest (Unpitched, Note, Chord).
  */
 export class NotRest extends GeneralNote {
-    static get equalityAttributes(): string[] { return [...super.equalityAttributes, 'notehead', 'noteheadParenthesis', 'beams']; }
+    static get equalityAttributes(): string[] {
+        return [...super.equalityAttributes, 'notehead', 'noteheadParenthesis', 'beams'];
+    }
     static override get className(): string { return 'music21.note.NotRest'; }
     // noinspection JSUnusedGlobalSymbols
     notehead: string = 'normal';
