@@ -41,6 +41,7 @@ import {coerceHTMLElement} from './common';
 import type * as renderOptions from './renderOptions';
 import type {GraceDuration, Tuplet} from './duration';
 import {StaveConnector} from './types';
+import type { JQueryLike } from './types';
 
 export const barline_m21ToVexflow = {
     regular: 'SINGLE',
@@ -141,7 +142,7 @@ export class Renderer {
     vfTuplets: VFTuplet[] = [];
     // measureFormatters = [];
 
-    constructor(s: stream.Stream, div?: HTMLElement, where?: HTMLElement|JQuery) {
+    constructor(s: stream.Stream, div?: HTMLElement, where?: HTMLElement|JQueryLike) {
         this.stream = s;
         this.div = coerceHTMLElement(div);
         this.where = coerceHTMLElement(where);

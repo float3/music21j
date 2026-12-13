@@ -332,4 +332,21 @@ export default function tests() {
         assert.equal(e.root(undefined, { find: false }), undefined);
         assert.equal(e.root().nameWithOctave, 'E3');
     });
+
+    test('music21.chord.Chord from numbers', assert => {
+        const c = new music21.chord.Chord([0, 4, 7]);
+        assert.equal(c.commonName, 'major triad', 'pitch classes');
+        const midi = new music21.chord.Chord([60, 64, 67]);
+        assert.deepEqual(midi.pitches.map(p => p.nameWithOctave), ['C4', 'E4', 'G4']);
+        midi.add(70);
+        assert.equal(midi.pitches[3].nameWithOctave, 'B-4');
+    });
+
+    test('music21.chord.Chord.getZRelation', assert => {
+        const allInterval = new music21.chord.Chord('C4 C#4 E4 F#4');
+        assert.equal(allInterval.forteClass, '4-15A');
+        const related = allInterval.getZRelation();
+        assert.equal(related.forteClass, '4-29A');
+        assert.deepEqual(related.intervalVector, allInterval.intervalVector);
+    });
 }

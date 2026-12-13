@@ -631,14 +631,35 @@ export default function tests() {
         assert.equal(n.pitch.accidental.displayStatus, false);
     });
 
-    /* // Transpose is Not Implemented in pitch class
     test('music21.pitch.Low Notes', assert => {
         const dPitch = new music21.pitch.Pitch('D2');
-        const lowC = dPitch.transpose('M-23')
+        const lowC = dPitch.transpose('M-23');
         assert.equal(lowC.name, 'C', 'C');
         assert.equal(lowC.octave, -1, '-1');
     });
-    */
+
+    test('music21.pitch.Pitch.transpose', assert => {
+        // the answers of Python's music21
+        const transposed: [string, string|number, string][] = [
+            ['C#4', 'M3', 'E#4'],
+            ['C#4', 1, 'D4'],
+            ['B4', 2, 'C#5'],
+            ['E-4', '-P5', 'A-3'],
+            ['C', 'M2', 'D'],
+            ['G4', -3, 'E4'],
+            ['B3', 'd5', 'F4'],
+        ];
+        for (const [from, by, to] of transposed) {
+            const start = new music21.pitch.Pitch(from);
+            assert.equal(start.transpose(by).nameWithOctave, to, `${from} by ${by}`);
+            assert.equal(start.nameWithOctave, from, 'not changed');
+        }
+
+        const moved = new music21.pitch.Pitch('C4');
+        const third = new music21.interval.Interval('M3');
+        assert.equal(moved.transpose(third, { inPlace: true }), moved);
+        assert.equal(moved.nameWithOctave, 'E4', 'in place');
+    });
 
     /* // Microtones not supported in Pitch class @ 285
     test('music21.pitch.Microtone A', assert => {

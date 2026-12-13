@@ -3,7 +3,11 @@
  */
 import { makeSVGright } from './common';
 
-function make_accidental(path: string): SVGElement {
+/** Undefined outside a page, where nothing can be drawn. */
+function make_accidental(path: string): SVGElement|undefined {
+    if (typeof document === 'undefined') {
+        return undefined;
+    }
     const acc = makeSVGright();
     acc.setAttribute('viewBox', '0 0 1000 1000');
     const acc_path = document.createElementNS('http://www.w3.org/2000/svg', 'path');

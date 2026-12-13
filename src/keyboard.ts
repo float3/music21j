@@ -18,6 +18,7 @@
  *
  */
 import * as MIDI from 'midicube';
+import type { JQueryLike } from './types';
 
 import * as common from './common';
 import * as miditools from './miditools';
@@ -330,7 +331,7 @@ export class Keyboard {
     /**
      * Appends a keyboard to the where parameter
      */
-    appendKeyboard(where?: JQuery|HTMLElement): this {
+    appendKeyboard(where?: JQueryLike|HTMLElement): this {
         const svg_holder = coerceHTMLElement(where);
 
         let svgDOM: HTMLElement|SVGSVGElement = this.createSVG();
