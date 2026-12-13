@@ -144,7 +144,9 @@ export default function tests() {
 
     test('music21.chord.Chord.bass setting', assert => {
         const c = new music21.chord.Chord('E##4 F-4 C5');
-        assert.equal(c.bass().nameWithOctave, 'F-4', 'lowest by ps');
+        assert.equal(c.bass().nameWithOctave, 'E##4', 'lowest as written');
+        c.bass('F-4');
+        assert.equal(c.bass().nameWithOctave, 'F-4');
         const eSharpSharp = c.pitches[0];
         c.bass('E##4');
         assert.strictEqual(c.bass(), eSharpSharp, 'bass set to the pitch in the chord');
