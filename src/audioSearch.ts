@@ -25,7 +25,7 @@ class _ConfigSingletonCreator {
     sampleCallback: (frequency: number) => void;
 
     constructor() {
-        this.AudioContextCaller = window.AudioContext || (<any> window).webkitAudioContext;
+        this.AudioContextCaller = globalThis.AudioContext || (<any> globalThis).webkitAudioContext;
     }
 
     get audioContext() {
