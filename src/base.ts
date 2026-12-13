@@ -100,6 +100,13 @@ export class Music21Object extends prebase.ProtoM21Object {
     }
 
     /**
+     * Objects that can be in a Stream must also last as long to be equal.
+     */
+    eq(other: this): boolean {
+        return super.eq(other) && this.duration.eq(other.duration);
+    }
+
+    /**
      * Override clone on prebase to add a derivation.
      */
     clone(deep: boolean = true, memo=undefined): this {

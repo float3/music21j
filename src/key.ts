@@ -24,15 +24,12 @@ export const modeSharpsAlter = {
     locrian: -5,
 };
 
+/**
+ * Writes the flats of a key's name as music21 does: 'Bb' is 'B-', and 'bb'
+ * (B-flat minor) 'b-'.
+ */
 export function convertKeyStringToMusic21KeyString(textString: string): string {
-    if (textString === 'bb') {
-        textString = 'b-';
-    } else if (textString === 'Bb') {
-        textString = 'B-';
-    } else if (textString.endsWith('b') && !textString.startsWith('b')) {
-        textString = textString.replace(/b$/, '-');
-    }
-    return textString;
+    return textString.slice(0, 1) + textString.slice(1).replaceAll('b', '-');
 }
 
 /**
@@ -51,6 +48,7 @@ export function convertKeyStringToMusic21KeyString(textString: string): string {
  */
 export class KeySignature extends base.Music21Object {
     static get className() { return 'music21.key.KeySignature'; }
+    static get equalityAttributes(): string[] { return ['sharps']; }
 
     protected _sharps: number = 0;
     protected _alteredPitchesCache: pitch.Pitch[];
@@ -264,6 +262,7 @@ export class KeySignature extends base.Music21Object {
  */
 export class Key extends KeySignature {
     static get className() { return 'music21.key.Key'; }
+    static get equalityAttributes(): string[] { return [...super.equalityAttributes, 'tonicPitchNameWithCase', 'mode']; }
 
     tonic: pitch.Pitch;
     mode: string;
@@ -273,6 +272,7 @@ export class Key extends KeySignature {
         if (keyName === undefined) {
             keyName = 'C';
         }
+        keyName = convertKeyStringToMusic21KeyString(keyName);
         if (mode === undefined) {
             const lowerCase = keyName.toLowerCase();
             if (keyName === lowerCase) {

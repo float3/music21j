@@ -372,8 +372,8 @@ export class Pitch extends prebase.ProtoM21Object {
         }
         if (this._octave === other._octave
             && this.step === other.step
-            && (!(this.accidental && other.accidental)
-                || (this.accidental.eq(other.accidental)))
+            // a pitch without an accidental is natural
+            && (this.accidental?.name ?? 'natural') === (other.accidental?.name ?? 'natural')
             // TODO: microtone
         ) {
             return true;

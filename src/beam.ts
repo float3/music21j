@@ -43,6 +43,7 @@ export const beamableDurationTypes = [
  */
 export class Beam extends prebase.ProtoM21Object {
     static get className() { return 'music21.beam.Beam'; }
+    static get equalityAttributes(): string[] { return ['type', 'direction', 'number']; }
     type: string;
     direction: string|undefined;
     number: number;
@@ -64,6 +65,7 @@ export class Beam extends prebase.ProtoM21Object {
  */
 export class Beams extends prebase.ProtoM21Object {
     static get className() { return 'music21.beam.Beams'; }
+    static get equalityAttributes(): string[] { return ['beamsList', 'feathered']; }
 
     static naiveBeams(srcList: Iterable<base.Music21Object>): Beams[] {
         const beamsList = [];

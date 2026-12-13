@@ -129,6 +129,7 @@ export const MusicOrdinals = [
  */
 export class GenericInterval extends prebase.ProtoM21Object {
     static get className() { return 'music21.interval.GenericInterval'; }
+    static get equalityAttributes(): string[] { return ['directed']; }
     value: number;
     directed: number;
     undirected: number;
@@ -468,6 +469,7 @@ export const IntervalAdjustImperf = {
  */
 export class DiatonicInterval extends prebase.ProtoM21Object {
     static get className() { return 'music21.interval.DiatonicInterval'; }
+    static get equalityAttributes(): string[] { return ['generic', 'specifier']; }
 
     name: string;
     specifier: number;
@@ -677,6 +679,7 @@ export class DiatonicInterval extends prebase.ProtoM21Object {
 
 export class ChromaticInterval extends prebase.ProtoM21Object {
     static get className() { return 'music21.interval.ChromaticInterval'; }
+    static get equalityAttributes(): string[] { return ['semitones']; }
 
     semitones: number;
     cents: number;
@@ -782,6 +785,7 @@ export function convertDiatonicNumberToStep(
  */
 export class Interval extends prebase.ProtoM21Object {
     static get className() { return 'music21.interval.Interval'; }
+    static get equalityAttributes(): string[] { return ['diatonic', 'chromatic']; }
     diatonic: DiatonicInterval;
     generic: GenericInterval;
     chromatic: ChromaticInterval;

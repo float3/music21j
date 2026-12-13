@@ -228,7 +228,40 @@ export class ProtoM21Object {
         return '';
     }
 
+    /**
+     * What two objects of a class must have in common to be equal.  A class
+     * that names nothing, such as Stream, is equal only to itself.
+     */
+    static get equalityAttributes(): string[] { return []; }
+
+    /**
+     * Whether `other` is of this class and has the same values, as `==` is in
+     * music21p.
+     *
+     * @example
+     * const d = new music21.duration.Duration(1.5);
+     * d.eq(new music21.duration.Duration(1.5)); // true
+     * d.eq(new music21.duration.Duration(1)); // false
+     */
     eq(other: this): boolean {
-        return this === other;
+        if (this === other) {
+            return true;
+        }
+        const constructor = this.constructor as typeof ProtoM21Object;
+        const attributes = constructor.equalityAttributes;
+        return attributes.length > 0
+            && other instanceof constructor
+            && attributes.every(name => valuesEqual(this[name], other[name]));
     }
+}
+
+/** Whether two values are equal: objects by `.eq()`, arrays one by one. */
+function valuesEqual(a: unknown, b: unknown): boolean {
+    if (a instanceof ProtoM21Object && b instanceof ProtoM21Object) {
+        return a.eq(b);
+    }
+    if (Array.isArray(a) && Array.isArray(b)) {
+        return a.length === b.length && a.every((value, i) => valuesEqual(value, b[i]));
+    }
+    return a === b;
 }

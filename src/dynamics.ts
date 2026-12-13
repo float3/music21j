@@ -87,6 +87,7 @@ export const dynamicStrToScalar = {
  */
 export class Dynamic extends base.Music21Object {
     static get className() { return 'music21.dynamics.Dynamic'; }
+    static get equalityAttributes(): string[] { return ['value']; }
 
     protected _value: string;
     protected _volumeScalar: number;

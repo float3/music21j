@@ -340,20 +340,6 @@ export class XMLExporterBase {
         // TODO(msc): parentheses, bracket, setPrintStyle
         return mxAccidental;
     }
-
-    getRandomId() {
-        // hack to get random ids.
-        let text = '';
-        // noinspection SpellCheckingInspection
-        const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-
-        for (let i = 0; i < 6; i++) {
-            text += possible.charAt(Math.floor(Math.random() * possible.length));
-        }
-
-        return text;
-    }
-
 }
 
 export class ScoreExporter extends XMLExporterBase {
@@ -512,7 +498,8 @@ export class PartExporter extends XMLExporterBase {
 
         this.lastDivisions = undefined;
         this.spannerBundle = partObj.spannerBundle;
-        this.xmlPartId = this.getRandomId(); // hacky
+        // parts are numbered in the order of the score
+        this.xmlPartId = `P${(parent?.partExporterList.length ?? 0) + 1}`;
     }
 
     parse() {
@@ -578,6 +565,7 @@ export class MeasureExporter extends XMLExporterBase {
     measureOffsetStart = 0.0;
     offsetInMeasure = 0.0;
     currentVoiceId = undefined;
+    voicesNamed = 0;
 
     rbSpanners = [];
     spannerBundle;
@@ -634,7 +622,8 @@ export class MeasureExporter extends XMLExporterBase {
         if (m.classes.includes('Voice')) {
             voiceId = m.id;
             if (voiceId === undefined) {
-                voiceId = this.getRandomId();
+                this.voicesNamed += 1;
+                voiceId = `V${this.voicesNamed}`;
             }
         }
         this.currentVoiceId = voiceId;

@@ -20,6 +20,7 @@ import {
  */
 export class Expression extends base.Music21Object {
     static get className() { return 'music21.expressions.Expression'; }
+    static get equalityAttributes(): string[] { return ['name']; }
 
     name: string = 'expression';
     vexflowModifier: string = '';

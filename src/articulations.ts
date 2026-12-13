@@ -74,6 +74,7 @@ export function setPlacementOnVexFlowArticulation(
  */
 export class Articulation extends prebase.ProtoM21Object {
     static get className() { return 'music21.articulation.Articulation'; }
+    static get equalityAttributes(): string[] { return ['name']; }
 
     name: string;
     placement: ArticulationPlacement = ArticulationPlacement.NOTE_SIDE;
