@@ -144,4 +144,11 @@ export default function tests() {
         sc.appendNewDOM();
         assert.ok(true, '5:4 tuplets in 3/2 with multiple parts');
     });
+
+    test('music21.duration.Duration refuses a negative length', assert => {
+        assert.throws(() => new music21.duration.Duration(-1), /must not be negative/);
+        const d = new music21.duration.Duration(1);
+        assert.throws(() => { d.quarterLength = -0.5; }, /must not be negative/);
+        assert.equal(d.quarterLength, 1);
+    });
 }

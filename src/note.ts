@@ -289,6 +289,7 @@ export class Lyric extends prebase.ProtoM21Object {
  */
 export class GeneralNote extends base.Music21Object {
     static get className() { return 'music21.note.GeneralNote'; }
+    static get equalityAttributes(): string[] { return ['tie']; }
 
     isNote: boolean = false;
     isRest: boolean = false;
@@ -511,6 +512,9 @@ export class GeneralNote extends base.Music21Object {
  * Specifies that a GeneralNote is not a rest (Unpitched, Note, Chord).
  */
 export class NotRest extends GeneralNote {
+    static get equalityAttributes(): string[] {
+        return [...super.equalityAttributes, 'notehead', 'noteheadParenthesis', 'beams'];
+    }
     static override get className(): string { return 'music21.note.NotRest'; }
     // noinspection JSUnusedGlobalSymbols
     notehead: string = 'normal';
@@ -646,6 +650,7 @@ export class NotRest extends GeneralNote {
  */
 export class Note extends NotRest {
     static get className() { return 'music21.note.Note'; }
+    static get equalityAttributes(): string[] { return [...super.equalityAttributes, 'pitch']; }
 
     // noinspection JSUnusedGlobalSymbols
     isNote: boolean = true;

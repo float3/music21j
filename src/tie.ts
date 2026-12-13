@@ -25,6 +25,7 @@ const VALID_TIE_TYPES = ['start', 'stop', 'continue', 'let-ring', 'continue-let-
  */
 export class Tie extends prebase.ProtoM21Object {
     static get className() { return 'music21.tie.Tie'; }
+    static get equalityAttributes(): string[] { return ['type']; }
 
     protected _type: string;
     style: string = 'normal';

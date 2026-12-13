@@ -221,6 +221,7 @@ export const romanToNumber = [undefined, 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii
  */
 export class RomanNumeral extends harmony.Harmony {
     static get className() { return 'music21.roman.RomanNumeral'; }
+    static get equalityAttributes(): string[] { return [...super.equalityAttributes, 'figure', 'key']; }
 
     // do not set up initial values here because super is not first.
     _parsingComplete: boolean;

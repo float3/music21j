@@ -64,6 +64,7 @@ export const nameToSign: Record<ClefName, string> = {
  */
 export class Clef extends base.Music21Object {
     static get className() { return 'music21.clef.Clef'; }
+    static get equalityAttributes(): string[] { return ['sign', 'line', 'octaveChange']; }
 
     name: string = undefined;
     sign: string = undefined;

@@ -83,6 +83,9 @@ export const vexflowDurationArray = [
  */
 export class Duration extends prebase.ProtoM21Object {
     static get className() { return 'music21.duration.Duration'; }
+    static get equalityAttributes(): string[] {
+        return ['quarterLength', 'type', 'dots', 'tuplets', 'linked', 'isGrace'];
+    }
     isGrace: boolean = false;
     linked: boolean = true;
     protected _quarterLength: number = 0.0;
@@ -162,6 +165,11 @@ export class Duration extends prebase.ProtoM21Object {
         if (!Number.isFinite(ql)) {
             throw new Music21Exception(
                 `Duration.quarterLength must be a finite number, not ${ql}`
+            );
+        }
+        if (ql < 0) {
+            throw new Music21Exception(
+                `Duration.quarterLength must not be negative, as ${ql} is`
             );
         }
 
@@ -354,6 +362,7 @@ export class Duration extends prebase.ProtoM21Object {
  */
 export class Tuplet extends prebase.ProtoM21Object {
     static get className() { return 'music21.duration.Tuplet'; }
+    static get equalityAttributes(): string[] { return ['numberNotesActual', 'numberNotesNormal']; }
     numberNotesActual: number;
     numberNotesNormal: number;
     durationActual: Duration;

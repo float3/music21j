@@ -64,6 +64,7 @@ export function standardizeBarType(value: string='regular'): string {
 }
 
 export class Barline extends base.Music21Object {
+    static get equalityAttributes(): string[] { return ['type', 'location']; }
     _type: string;
     location: string;
 

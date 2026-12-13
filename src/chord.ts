@@ -158,6 +158,16 @@ export class Chord extends note.NotRest {
         return super.vexflowNote(options);
     }
 
+    /**
+     * Chords are equal with the same pitches in any order, as in music21p.
+     */
+    eq(other: this): boolean {
+        return super.eq(other)
+            && this.length === other.length
+            && this.pitches.every(p => other.pitches.some(q => p.eq(q)))
+            && other.pitches.every(p => this.pitches.some(q => p.eq(q)));
+    }
+
     get orderedPitchClasses(): number[] {
         const pcGroup = [];
         for (const p of this.pitches) {

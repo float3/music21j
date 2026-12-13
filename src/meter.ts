@@ -30,6 +30,7 @@ import {opFrac} from './common';
  */
 export class TimeSignature extends base.Music21Object {
     static get className() { return 'music21.meter.TimeSignature'; }
+    static get equalityAttributes(): string[] { return ['symbol', 'ratioString', 'beatCount']; }
 
     _numerator: number = 4;
     _denominator: number = 4;

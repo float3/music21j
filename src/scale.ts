@@ -62,6 +62,7 @@ export class Scale extends base.Music21Object {
  */
 export class AbstractScale extends Scale {
     static get className() { return 'music21.scale.AbstractScale'; }
+    static get equalityAttributes(): string[] { return ['tonicDegree', '_net', 'octaveDuplicating']; }
 
     protected _net: interval.Interval[] = [];
     tonicDegree: number = 1;
@@ -323,6 +324,7 @@ export class AbstractAscendingMelodicMinorScale extends AbstractScale {
 
 export class ConcreteScale extends Scale {
     static get className() { return 'music21.scale.ConcreteScale'; }
+    static get equalityAttributes(): string[] { return ['tonic', 'abstract']; }
 
     tonic: pitch.Pitch;
     abstract: AbstractScale | undefined;

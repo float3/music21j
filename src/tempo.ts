@@ -297,6 +297,7 @@ interface MetronomeMarkOptions {
  */
 export class MetronomeMark extends base.Music21Object {
     static get className() { return 'music21.tempo.MetronomeMark'; }
+    static get equalityAttributes(): string[] { return ['number', 'text', 'referent']; }
 
     protected _number: number;
     numberImplicit: boolean = true;
