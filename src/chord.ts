@@ -595,7 +595,7 @@ export class Chord extends note.NotRest {
     }
 
     /**
-     * Gets the lowest note (based on .ps not name) in the chord.
+     * Gets the lowest note in the chord, as written: E##4 is below F-4.
      *
      * If `newBass` is given, sets the bass to the pitch in the chord matching it
      * (by identity, then nameWithOctave, then name).  If no pitch matches,
@@ -611,10 +611,10 @@ export class Chord extends note.NotRest {
      * @example
      * const c = new music21.chord.Chord('E##4 F-4 C5');
      * c.bass().nameWithOctave;
-     * // 'F-4'
-     * c.bass('E##4');
-     * c.bass().nameWithOctave;
      * // 'E##4'
+     * c.bass('F-4');
+     * c.bass().nameWithOctave;
+     * // 'F-4'
      * c.bass('G--4', { allowAdd: true });
      * c.bass().nameWithOctave;
      * // 'G--4'
@@ -665,16 +665,19 @@ export class Chord extends note.NotRest {
             return this._cache.bass;
         }
 
-        let lowest: pitch.Pitch;
-        const pitches = this.pitches;
-        for (let i = 0; i < pitches.length; i++) {
-            const p = pitches[i];
-            if (lowest === undefined) {
+        return this._findBass();
+    }
+
+    /**
+     * Finds the lowest pitch as written, by staff position and then by .ps,
+     * as music21p does.  Use `.bass()` instead.
+     */
+    protected _findBass(): pitch.Pitch|undefined {
+        let lowest: pitch.Pitch|undefined;
+        for (const p of this.pitches) {
+            const steps = lowest ? p.diatonicNoteNum - lowest.diatonicNoteNum : -1;
+            if (steps < 0 || (steps === 0 && p.ps < lowest.ps)) {
                 lowest = p;
-            } else { // noinspection JSUnusedAssignment
-                if (p.ps < lowest.ps) {
-                    lowest = p;
-                }
             }
         }
         return lowest;
