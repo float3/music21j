@@ -349,4 +349,14 @@ export default function tests() {
         assert.equal(related.forteClass, '4-29A');
         assert.deepEqual(related.intervalVector, allInterval.intervalVector);
     });
+
+    test('music21.chord.Chord set class follows its notes', assert => {
+        const c = new music21.chord.Chord('C4 E4 G4');
+        assert.equal(c.forteClass, '3-11B');
+        c.add('B-4');
+        assert.equal(c.forteClass, '4-27B', 'after add');
+        assert.equal(c.commonName, 'dominant seventh chord');
+        c.pitches = ['C4', 'E-4', 'G4'].map(n => new music21.pitch.Pitch(n));
+        assert.equal(c.forteClass, '3-11A', 'after new pitches');
+    });
 }

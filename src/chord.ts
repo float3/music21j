@@ -46,8 +46,6 @@ export class Chord extends note.NotRest {
     isRest = false; // for speed
     _overrides: any = {};
     _cache: any = {};
-    protected _chordTablesAddress: any = undefined;
-    protected _chordTablesAddressNeedsUpdating: boolean = true; // only update when needed
 
     constructor(notes?: string|string[]|number[]|note.Note|note.Note[]|pitch.Pitch|pitch.Pitch[]) {
         super();
@@ -173,11 +171,8 @@ export class Chord extends note.NotRest {
     }
 
     get chordTablesAddress() {
-        if (this._chordTablesAddressNeedsUpdating) {
-            this._chordTablesAddress = chordTables.seekChordTablesAddress(this);
-        }
-        this._chordTablesAddressNeedsUpdating = false;
-        return this._chordTablesAddress;
+        this._cache.chordTablesAddress ??= chordTables.seekChordTablesAddress(this);
+        return this._cache.chordTablesAddress;
     }
 
     get commonName(): string {
